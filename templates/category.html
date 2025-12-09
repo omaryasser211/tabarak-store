@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner">
+    <h2 class="section-title">{{ category_title }}</h2>
+
+    {% if products %}
+    <div class="products-grid">
+        {% for p in products %}
+        <div class="product-card">
+            <a href="{{ url_for('show_product', pid=p.id) }}">
+                <img src="{{ p.image or '/static/images/placeholder.jpg' }}" alt="{{ p.name }}">
+                <h3>{{ p.name }}</h3>
+            </a>
+            <p class="price">{{ p.price|int }} جنيه</p>
+            <div class="small-actions">
+                <a class="btn small" href="{{ url_for('checkout', pid=p.id) }}">اشتري الآن</a>
+                <a class="btn small ghost" href="{{ url_for('show_product', pid=p.id) }}">تفاصيل</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>لا يوجد منتجات في هذا القسم حالياً.</p>
+    {% endif %}
+
+    <div class="back-link" style="text-align:center; margin: 20px 0;">
+        <a href="{{ url_for('home') }}" class="btn">العودة للرئيسية</a>
+    </div>
+</section>
+{% endblock %}

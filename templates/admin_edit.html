@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner">
+    <h2 class="section-title">تعديل المنتج</h2>
+
+    <form method="POST">
+        <label>اسم المنتج</label>
+        <input type="text" name="name" value="{{ product.name }}" required>
+
+        <label>القسم</label>
+        <select name="category" required>
+            {% for key, title in categories.items() %}
+            <option value="{{ key }}" {% if key==product.category %}selected{% endif %}>{{ title }}</option>
+            {% endfor %}
+        </select>
+
+        <label>السعر</label>
+        <input type="number" name="price" value="{{ product.price }}" required>
+
+        <label>رابط الصورة</label>
+        <input type="text" name="image" value="{{ product.image }}">
+
+        <label>المواصفات (فصل كل مواصفة بـ || )</label>
+        <input type="text" name="specs" value="{{ product.specs }}">
+
+        <label>التقييم</label>
+        <input type="number" step="0.1" name="rating" value="{{ product.rating }}">
+
+        <button class="btn" type="submit">حفظ التعديل</button>
+    </form>
+</section>
+{% endblock %}

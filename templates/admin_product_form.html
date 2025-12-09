@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner">
+    <h2 class="section-title">{{ action }} منتج</h2>
+
+    <form method="POST">
+        <label>اسم المنتج</label>
+        <input type="text" name="name" required>
+
+        <label>القسم</label>
+        <select name="category" required>
+            {% for key, title in categories.items() %}
+            <option value="{{ key }}">{{ title }}</option>
+            {% endfor %}
+        </select>
+
+        <label>السعر</label>
+        <input type="number" name="price" required>
+
+        <label>رابط الصورة (مثال: /static/images/airfryer.jpg)</label>
+        <input type="text" name="image" value="/static/images/placeholder.jpg">
+
+        <label>المواصفات (فصل كل مواصفة بـ || )</label>
+        <input type="text" name="specs" placeholder="مثال: سعة 6 لتر||تحكم رقمي||ضمان سنة">
+
+        <label>التقييم (مثال: 4.5)</label>
+        <input type="number" step="0.1" name="rating" value="4.0">
+
+        <button class="btn" type="submit">{{ action }}</button>
+    </form>
+</section>
+{% endblock %}

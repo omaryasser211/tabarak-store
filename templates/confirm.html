@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner">
+    <h2 class="section-title">تأكيد الطلب</h2>
+
+    {% if pay == "instapay" %}
+    <div class="confirm-box">
+        <h3>الدفع عبر Instapay</h3>
+        <p>حوالة Instapay إلى الحساب التالي:</p>
+        <p class="insta-account"><strong>{{ instapay_account }}</strong></p>
+        <p>بعد ما تدفع، اضغط على زر "أرسل إثبات الدفع" علشان يجيلي إشعار على الواتساب مع تفاصيل الطلب.</p>
+
+        <a class="btn" href="{{ wa_link }}" target="_blank">أرسل إثبات الدفع على الواتساب</a>
+    </div>
+    {% else %}
+    <div class="confirm-box">
+        <h3>تم استلام الطلب</h3>
+        <p>شكراً! تم تسجيل طلبك. اضغط الزر تحت لإرساله على الواتساب لمراجعتنا.</p>
+
+        <a class="btn" href="{{ wa_link }}" target="_blank">إرسال الطلب للواتساب</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

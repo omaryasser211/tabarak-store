@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner">
+    <h2 class="section-title">إتمام الشراء — {{ product.name }}</h2>
+
+    <div class="checkout-grid">
+        <div class="checkout-left">
+            <img src="{{ product.image or '/static/images/placeholder.jpg' }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p class="price">{{ product.price|int }} جنيه</p>
+        </div>
+
+        <div class="checkout-right">
+            <form action="{{ url_for('confirm') }}" method="POST" class="checkout-form">
+                <input type="hidden" name="product_name" value="{{ product.name }}">
+                <input type="hidden" name="price" value="{{ product.price }}">
+
+                <label>الاسم الثلاثي</label>
+                <input type="text" name="fullname" required>
+
+                <label>رقم الموبايل</label>
+                <input type="text" name="phone" required>
+
+                <label>المحافظة</label>
+                <select name="govern" id="govern" onchange="updateShipping()" required>
+                    <option value="">اختار المحافظة</option>
+                    <option value="القاهرة">القاهرة</option>
+                    <option value="الجيزة">الجيزة</option>
+                    <option value="القليوبية">القليوبية</option>
+                    <option value="الإسكندرية">الإسكندرية</option>
+                    <option value="الدلتا">الدلتا</option>
+                    <option value="الصعيد">الصعيد</option>
+                    <option value="البحر الأحمر">البحر الأحمر</option>
+                </select>
+
+                <label>العنوان بالتفصيل</label>
+                <textarea name="address" required></textarea>
+
+                <label>سعر الشحن</label>
+                <input type="text" id="shipping" readonly>
+
+                <label>طريقة الدفع</label><br>
+                <input type="radio" name="pay" value="cod" checked> الدفع عند الاستلام<br>
+                <input type="radio" name="pay" value="instapay"> الدفع بالفيزا (Instapay)
+
+                <button class="btn" type="submit" style="margin-top:12px;">متابعة</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+function updateShipping() {
+    const gov = document.getElementById("govern").value;
+    const ship = {
+        "القاهرة": 50,
+        "الجيزة": 60,
+        "القليوبية": 70,
+        "الإسكندرية": 80,
+        "الدلتا": 70,
+        "الصعيد": 90,
+        "البحر الأحمر": 100
+    };
+    document.getElementById("shipping").value = ship[gov] ? ship[gov] + " جنيه" : "";
+}
+</script>
+{% endblock %}

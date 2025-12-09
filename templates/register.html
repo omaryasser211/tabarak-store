@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="register-box">
+    <h2 class="form-title">إنشاء حساب</h2>
+
+    <form method="POST">
+        <div class="input-group-custom">
+            <label for="name">الاسم</label>
+            <input type="text" id="name" name="name" placeholder="الاسم" required class="form-control">
+        </div>
+
+        <div class="input-group-custom">
+            <label for="email_phone">الإيميل أو رقم الموبايل</label>
+            <input type="text" id="email_phone" name="email_phone" placeholder="الإيميل أو رقم الموبايل" required class="form-control">
+        </div>
+
+        <div class="input-group-custom">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" name="password" placeholder="كلمة المرور" required class="form-control">
+        </div>
+
+        <button type="submit" class="submit-btn">إنشاء حساب</button>
+    </form>
+
+    <p class="signup-link-custom">
+        لديك حساب بالفعل؟ <a href="{{ url_for('login') }}" class="register-link">تسجيل الدخول</a>
+    </p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+<div class="login-page-container">
+    <div class="login-box-custom">
+        <h2 class="form-title">التودون التحدن المهمل Login</h2>
+        
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('customer_login') }}">
+            
+            <div class="input-group-custom">
+                <label for="email">البريد الإلكتروني (Email)</label>
+                <input type="email" id="email" name="email" required placeholder="email">
+            </div>
+
+            <div class="input-group-custom">
+                <label for="password">كلمة المرور (Password)</label>
+                <input type="password" id="password" name="password" required placeholder="password">
+            </div>
+
+            <button type="submit" class="submit-button-custom">Submit</button>
+            
+            <p class="signup-link-custom">
+                Signup-link: <a href="{{ url_for('register') }}" class="register-link">Register</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

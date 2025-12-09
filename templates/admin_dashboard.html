@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner">
+    <h2 class="section-title">لوحة الإدارة</h2>
+
+    <div style="display:flex; gap:12px; justify-content:flex-end; margin-bottom:12px;">
+        <a class="btn" href="{{ url_for('admin_product_new') }}">إضافة منتج جديد</a>
+        <a class="btn ghost" href="{{ url_for('admin_logout') }}">تسجيل الخروج</a>
+    </div>
+
+    <h3>المنتجات</h3>
+    <div class="products-grid">
+        {% for p in products %}
+        <div class="product-card">
+            <img src="{{ p.image or '/static/images/placeholder.jpg' }}" style="height:120px; object-fit:cover;">
+            <h4>{{ p.name }}</h4>
+            <p>{{ p.price|int }} جنيه</p>
+            <div style="display:flex; gap:8px; justify-content:center;">
+                <a class="btn small" href="{{ url_for('admin_product_edit', pid=p.id) }}">تعديل</a>
+                <form method="POST" action="{{ url_for('admin_product_delete', pid=p.id) }}" onsubmit="return confirm('متأكد من الحذف؟');">
+                    <button class="btn small ghost" type="submit">حذف</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 style="margin-top:24px;">آخر الطلبات</h3>
+    {% if orders %}
+    <table class="admin-table">
+        <thead>
+            <tr><th>الوقت</th><th>منتج</th><th>اسم</th><th>هاتف</th><th>محافظة</th><th>السعر</th></tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td>{{ o.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                <td>{{ o.product_name }}</td>
+                <td>{{ o.fullname }}</td>
+                <td>{{ o.phone }}</td>
+                <td>{{ o.govern }}</td>
+                <td>{{ o.total|int }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>لا توجد طلبات حتى الآن.</p>
+    {% endif %}
+</section>
+{% endblock %}

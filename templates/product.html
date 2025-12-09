@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-inner product-single">
+    <div class="product-left">
+        <img src="{{ product.image or '/static/images/placeholder.jpg' }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="product-right">
+        <h2>{{ product.name }}</h2>
+        <p class="price">{{ product.price|int }} جنيه</p>
+
+        <h3>المواصفات:</h3>
+        <ul>
+            {% for s in specs %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>التقييم: <span class="rating">{{ product.rating or 0 }}</span></h3>
+
+        <h3>آراء العملاء:</h3>
+        <div class="reviews-list">
+            <!-- لو حبيت تضيف آراء من لوحة الإدارة لاحقًا -->
+            <p class="review">جودة ممتازة وسعر كويس</p>
+        </div>
+
+        <div class="product-actions">
+            <a class="btn" href="{{ url_for('checkout', pid=product.id) }}">شراء الآن</a>
+            <a class="btn ghost" href="{{ url_for('show_category', cat=product.category) }}">عرض القسم</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

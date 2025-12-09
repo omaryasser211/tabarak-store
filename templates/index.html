@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+
+        <!-- زر شاهد الأقسام -->
+        <a href="#cats" class="btn-hero">شاهد الأقسام</a>
+
+        <!-- اللوجو -->
+        <div class="hero-logo">
+            <img src="/static/images/logo.png" alt="Logo">
+        </div>
+    </div>
+</section>
+
+<section id="cats" class="categories-section">
+    <h2 class="section-title">الأقسام</h2>
+
+    <div class="categories-grid">
+        {% for key, title in categories.items() %}
+        <a class="cat-card" href="{{ url_for('show_category', cat=key) }}">
+            
+            <!-- صورة القسم → بنفس اسم القسم -->
+            <img src="/static/images/{{ key }}.png" alt="{{ title }}">
+            
+            <h3>{{ title }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

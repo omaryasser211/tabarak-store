@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تبارك الله لوارد السعودية</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f7f7f7;
+            margin: 0;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        /* ---------------- Header ---------------- */
+        .header {
+            background: linear-gradient(90deg, #0a3d62, #3c6382);
+            color: #fff;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .header-left {
+            text-align: right;
+        }
+
+        .header-left .logo {
+            font-size: 26px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .header-left .slogan {
+            font-size: 14px;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .header-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-buttons a {
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background: #ffffff;
+            color: #0a3d62;
+            border: 2px solid #fff;
+        }
+
+        .btn-login:hover {
+            background: #ffdd00;
+            color: #000;
+        }
+
+        .btn-register {
+            background: #ffdd00;
+            color: #000;
+            border: 2px solid #ffdd00;
+        }
+
+        .btn-register:hover {
+            background: #fff;
+            color: #0a3d62;
+        }
+
+        .header-right {
+            text-align: left;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 22px;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ffdd00;
+            transform: scale(1.2);
+        }
+
+        /* ---------------- Main Container ---------------- */
+        .container {
+            padding: 25px;
+            min-height: 60vh;
+        }
+
+        /* ---------------- Flash Messages ---------------- */
+        .flash {
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .flash.success { background: #d4edda; color: #155724; }
+        .flash.error   { background: #f8d7da; color: #721c24; }
+        .flash.info    { background: #cce5ff; color: #004085; }
+
+        /* ---------------- Footer ---------------- */
+        .footer {
+            background: #0a3d62;
+            color: #fff;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 50px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .footer a {
+            color: #ffdd00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            opacity: .8;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ---------------- Header ---------------- -->
+<header class="header">
+
+    <div class="header-left">
+        <h1 class="logo">تبارك الله لوارد السعودية </h1>
+        <p class="slogan">للأجهزة الأصلية وارد السعودية — سعيد عمر</p>
+    </div>
+
+    <div class="header-center">
+        <!-- أزرار تسجيل الدخول وإنشاء حساب -->
+        <div class="auth-buttons">
+            <a href="{{ url_for('login') }}" class="btn-login">تسجيل الدخول</a>
+            <a href="{{ url_for('register') }}" class="btn-register">إنشاء حساب</a>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <!-- السوشيال -->
+        <div class="social-icons">
+            <a href="https://www.facebook.com/share/1aadhwPHXE/" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://chat.whatsapp.com/KyKxfvgordIBFY9YxyjS7T?mode=wwt" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/tabarak_allah21?igsh=NDBmMWNiZzlvODdw" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@tabarak_alaa12?_t=ZS-90s2u8BsQhs&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://t.me/tabarak_alaah21" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://maps.app.goo.gl/PXzqechBmWCSRz15A" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+        </div>
+    </div>
+
+</header>
+
+<!-- ---------------- Main ---------------- -->
+<main>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-area">
+              {% for cat, msg in messages %}
+                <div class="flash {{ cat }}">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<!-- ---------------- Footer ---------------- -->
+<footer class="footer">
+    <p> تبارك الله لوارد السعودية </p>
+    <p> "سعيد عمر بتاع الغلابة"</p>
+    <p><a href="{{ url_for('about') }}">من نحن؟</a></p>
+</footer>
+
+</body>
+</html>
